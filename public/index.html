@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZI CRM</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; background: #f8f9fc; }
+      h1 { margin-bottom: 0.5rem; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .card { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 2px 6px rgba(15, 27, 77, 0.12); }
+      form { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+      input, button { padding: 0.5rem; border-radius: 6px; border: 1px solid #d1d6e6; }
+      button { background: #2f5cff; color: #fff; border: none; cursor: pointer; }
+      li { margin: 0.4rem 0; }
+      small { color: #566; display: block; }
+      .pill { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; background: #eceffd; color: #2f5cff; margin-left: 0.4rem; font-size: 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Simple ZI CRM</h1>
+    <p>Add contacts and companies in real time, then enrich records from ZoomInfo integration hooks.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Contacts</h2>
+        <form id="contact-form">
+          <input name="name" placeholder="Full name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="title" placeholder="Title (optional)" />
+          <button type="submit">Add Contact</button>
+        </form>
+        <ul id="contact-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Companies</h2>
+        <form id="company-form">
+          <input name="name" placeholder="Company name" required />
+          <input name="domain" placeholder="Domain" required />
+          <input name="size" placeholder="Company size (optional)" />
+          <button type="submit">Add Company</button>
+        </form>
+        <ul id="company-list"></ul>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
